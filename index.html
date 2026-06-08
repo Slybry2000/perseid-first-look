@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  FIRST LOOK — owner review microsite for Perseid Echo Creations.
+  Skinned to PEC's real brand (persimmon #FF6A2A + Poppins, from perseidechocreations.com).
+  The "owner" here is Bryan reviewing PEC's own "21 years" content run before posting.
+  Deploy unlisted with scripts/deploy-microsite.cjs.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="referrer" content="no-referrer" />
+<title>Perseid Echo Creations — First Look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --brand:#FF6A2A;                 /* PEC persimmon */
+    --brand-deep:#9c360f;            /* darker persimmon for gradients */
+    --ink:#0D1321; --ink-soft:#3A4152; --ink-faint:#8a8f9c;
+    --paper:#F6F6F4; --paper2:#ffffff; --line:#e7e6e1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .serif{font-family:'Source Serif 4',Georgia,serif}
+
+  .topbar{border-bottom:1px solid var(--line);background:var(--paper2)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .tb-l{font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+  .tb-l b{color:var(--brand)}
+  .tb-r{font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+
+  .hero{padding:74px 0 26px}
+  .kicker{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brand);margin-bottom:22px}
+  .kicker::before{content:"";width:30px;height:2px;background:var(--brand);display:inline-block}
+  .hero h1{font-size:58px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+  .hero .lede{margin-top:24px;font-size:20px;line-height:1.62;color:var(--ink-soft);max-width:800px}
+  .hero .lede b{color:var(--ink);font-weight:600}
+  .note{margin-top:26px;display:inline-block;background:#fdeee6;border:1px solid #f6cdb4;color:#a8480f;font-size:14px;font-weight:500;padding:10px 16px;border-radius:10px}
+
+  .sec{padding:56px 0 8px}
+  .sec-k{font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+  .sec h2{font-size:33px;font-weight:600;letter-spacing:-.015em;margin-top:8px}
+  .sec p.sub{margin-top:12px;font-size:17px;color:var(--ink-soft);max-width:780px}
+
+  .feed{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:34px}
+  .item{width:100%;max-width:600px}
+  .item .lab{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .item .tag{font-weight:700;font-size:15px}
+  .item .meta{font-size:13px;color:var(--ink-faint);font-weight:500}
+  .item .angle{margin-left:auto;font-style:italic;color:var(--brand);font-weight:600;font-size:14px;font-family:'Source Serif 4',serif}
+  .item img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(13,19,33,.10)}
+  .cap{width:100%;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper2);font-size:14px;line-height:1.6;color:var(--ink-soft);white-space:pre-wrap}
+  .cap .ct{display:block;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:7px}
+  .cap .tags{color:var(--brand);font-weight:500}
+  .adgrid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .adgrid .f{flex:1 1 240px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);font-size:13px;line-height:1.5}
+  .adgrid .f b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:4px}
+  .post-note{width:100%;margin-top:12px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper2)}
+  .post-note::placeholder{color:var(--ink-faint)}
+  .post-note:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,106,42,.12)}
+
+  .strip{display:flex;gap:18px;overflow-x:auto;padding:30px 4px 14px;scroll-snap-type:x mandatory}
+  .slide{flex:0 0 auto;width:248px;scroll-snap-align:center}
+  .slide img{width:248px;height:auto;display:block;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(13,19,33,.12)}
+  .slide .n{margin-top:8px;text-align:center;font-size:12px;font-weight:600;color:var(--ink-faint);letter-spacing:.1em}
+  .swipe-hint{font-size:13px;color:var(--ink-faint);font-weight:500;margin-top:4px}
+
+  .feedback{margin:66px 0 20px;background:linear-gradient(180deg,var(--brand),var(--brand-deep));color:#fff;border-radius:22px;padding:54px}
+  .feedback .sec-k{color:#ffe2d3}
+  .feedback h2{color:#fff;font-size:36px;font-weight:600;letter-spacing:-.015em;margin-top:8px}
+  .feedback p{margin-top:18px;font-size:18px;line-height:1.6;color:#ffe9df;max-width:820px}
+  .verdict-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .verdict{font-family:inherit;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:13px 22px;cursor:pointer;transition:all .15s}
+  .verdict:hover{background:rgba(255,255,255,.2)}
+  .verdict.on{background:#fff;color:var(--brand);border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .fb-comments{width:100%;margin-top:16px;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+  .fb-comments::placeholder{color:#ffdccc}
+  .fb-comments:focus{outline:none;border-color:#fff}
+  .fb-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .fb-send{font-family:inherit;font-weight:700;font-size:16px;color:var(--brand);background:#fff;border:none;border-radius:999px;padding:15px 28px;cursor:pointer}
+  .fb-copy{font-family:inherit;font-weight:600;font-size:14px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:13px 20px;cursor:pointer}
+  .fb-status{margin-top:14px;font-size:14px;color:#fff;min-height:18px}
+  .close{margin-top:24px;font-size:17px;color:#fff;font-weight:500}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:34px 0 60px;color:var(--ink-faint)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:500;letter-spacing:.04em}
+  @media (max-width:680px){ .hero h1{font-size:38px} .slide,.slide img{width:210px} }
+</style>
+</head>
+<body>
+
+  <div class="topbar"><div class="wrap">
+    <div class="tb-l">Prepared by <b>Perseid Echo Creations</b></div>
+    <div class="tb-r">Owner Review</div>
+  </div></div>
+
+  <header class="hero"><div class="wrap">
+    <div class="kicker">First Look</div>
+    <h1 class="serif">Your first run,<br/>ready to go.</h1>
+    <p class="lede">This is the full content run off the article <b>"I spent 21 years fixing customer experience. Then I built the engine I wish my clients had."</b> — a poster, a LinkedIn post, a 10-slide carousel, and a pair of Facebook and Instagram ads, all in the Perseid Echo Creations voice. <b>Nothing has been posted.</b> Look it over, leave a note on anything, and give it a verdict.</p>
+    <div class="note">Mockups only — nothing is live. You approve every piece before it goes out.</div>
+  </div></header>
+
+  <!-- HERO PIECES -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-k">The headline pieces</div>
+    <h2 class="serif">Poster + LinkedIn</h2>
+    <p class="sub">The two strongest standalone posts. Each is ready to publish as-is.</p>
+  </div></section>
+  <div class="wrap"><div class="feed">
+
+    <div class="item">
+      <div class="lab"><span class="tag">Poster</span><span class="meta">Instagram feed + Facebook · 4:5</span><span class="angle">"The owner still gives the final yes."</span></div>
+      <img src="assets/poster.png" alt="Poster — AI should not take your voice out of the room" />
+      <div class="cap"><span class="ct">Caption</span>AI can do the growth work. The owner still gives the final yes.
+
+Perseid Echo Creations is a growth engine for owner-operated service businesses — it builds the outreach list, drafts the messages, keeps a content cadence, and follows up. But nothing leaves the business without the owner's approval. The goal is relief, not replacement.
+
+See the growth engine → perseidechocreations.com
+<span class="tags">#OwnerOperator #ServiceBusiness #AIGrowth #CustomerExperience #LocalBusiness</span></div>
+      <input class="post-note" data-label="Poster" placeholder="Add a note on the poster (optional)" />
+    </div>
+
+    <div class="item">
+      <div class="lab"><span class="tag">LinkedIn</span><span class="meta">Single image + long caption · founder voice</span><span class="angle">"AI should not take your voice out of the room."</span></div>
+      <img src="assets/linkedin.png" alt="LinkedIn post — owner in the loop" />
+      <div class="cap"><span class="ct">Caption</span>AI should not take your voice out of the room.
+
+That is the line I kept coming back to after 21 years in customer experience and digital transformation.
+
+Owner-operated service businesses are under pressure from both sides. They need a steadier flow of new customers, and they are being told they need an AI plan. But most do not have a marketing team, a spare operations lead, or hours each week to manage another system.
+
+So the question is not, "Can AI write more messages?" The better question is, "Can a growth engine do the heavy work while the owner still controls what customers actually see?"
+
+That is why Perseid Echo Creations is built with the operator in the loop. The engine can build the right outreach list, draft personalized outbound, support a content cadence, and follow up so opportunities do not quietly fall through the cracks. But the owner approves what ships.
+
+The goal is relief, not replacement. Automation should make the owner less buried, not less present.
+
+The takeaway: the engine can run the work, but the owner's judgment still signs the message.
+
+perseidechocreations.com
+<span class="tags">#CustomerExperience #OwnerOperator #AIGrowth</span></div>
+      <input class="post-note" data-label="LinkedIn" placeholder="Add a note on the LinkedIn post (optional)" />
+    </div>
+
+  </div></div>
+
+  <!-- CAROUSEL -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-k">The carousel</div>
+    <h2 class="serif">10 slides — Instagram + LinkedIn</h2>
+    <p class="sub">A swipe-through version of the same story, one beat per slide, in the brand's editorial look.</p>
+    <div class="swipe-hint">← swipe to see all ten →</div>
+  </div></section>
+  <div class="wrap"><div class="strip">
+    <div class="slide"><img src="assets/carousel/s01.png" alt="Slide 1"/><div class="n">01 · HOOK</div></div>
+    <div class="slide"><img src="assets/carousel/s02.png" alt="Slide 2"/><div class="n">02 · SETUP</div></div>
+    <div class="slide"><img src="assets/carousel/s03.png" alt="Slide 3"/><div class="n">03</div></div>
+    <div class="slide"><img src="assets/carousel/s04.png" alt="Slide 4"/><div class="n">04</div></div>
+    <div class="slide"><img src="assets/carousel/s05.png" alt="Slide 5"/><div class="n">05</div></div>
+    <div class="slide"><img src="assets/carousel/s06.png" alt="Slide 6"/><div class="n">06</div></div>
+    <div class="slide"><img src="assets/carousel/s07.png" alt="Slide 7"/><div class="n">07</div></div>
+    <div class="slide"><img src="assets/carousel/s08.png" alt="Slide 8"/><div class="n">08 · PAYOFF</div></div>
+    <div class="slide"><img src="assets/carousel/s09.png" alt="Slide 9"/><div class="n">09</div></div>
+    <div class="slide"><img src="assets/carousel/s10.png" alt="Slide 10"/><div class="n">10 · CTA</div></div>
+  </div></div>
+  <div class="wrap"><div class="feed">
+    <div class="item">
+      <div class="cap"><span class="ct">Carousel caption</span>AI can help with the grind without taking over the relationship. Perseid Echo Creations was built so the owner approves everything that ships, and the business voice stays intact.
+
+perseidechocreations.com
+<span class="tags">#OwnerOperator #ServiceBusiness #AIGrowth #CustomerExperience #LocalBusiness</span></div>
+      <input class="post-note" data-label="Carousel" placeholder="Add a note on the carousel (optional)" />
+    </div>
+  </div></div>
+
+  <!-- ADS -->
+  <section class="sec"><div class="wrap">
+    <div class="sec-k">Paid ads</div>
+    <h2 class="serif">Facebook + Instagram</h2>
+    <p class="sub">Clean images with the ad copy that goes in the native fields — two variants each to A/B test. (Facebook keeps the words off the image on purpose.)</p>
+  </div></section>
+  <div class="wrap"><div class="feed">
+
+    <div class="item">
+      <div class="lab"><span class="tag">Facebook ad — A</span><span class="meta">1.91:1 · keep-your-voice angle</span></div>
+      <img src="assets/fb-ad-A.png" alt="Facebook ad variant A" />
+      <div class="adgrid">
+        <div class="f"><b>Primary text</b>Owner-operators need more customers and an AI plan — but you can't hand your voice to a black box or spend hours managing a marketing machine. Perseid Echo Creations runs the growth work in your voice, and nothing ships without your approval.</div>
+        <div class="f"><b>Headline</b>AI growth that keeps your voice</div>
+        <div class="f"><b>Description</b>You approve everything that ships.</div>
+        <div class="f"><b>Button</b>Learn More</div>
+      </div>
+      <input class="post-note" data-label="Facebook ad A" placeholder="Add a note (optional)" />
+    </div>
+
+    <div class="item">
+      <div class="lab"><span class="tag">Facebook ad — B</span><span class="meta">1.91:1 · final-yes angle</span></div>
+      <img src="assets/fb-ad-B.png" alt="Facebook ad variant B" />
+      <div class="adgrid">
+        <div class="f"><b>Primary text</b>The strongest design choice is the simplest one: AI can move the work forward, but nothing leaves the business without the owner's approval.</div>
+        <div class="f"><b>Headline</b>Your growth engine, your final yes</div>
+        <div class="f"><b>Description</b>See how the owner stays in control.</div>
+        <div class="f"><b>Button</b>Learn More</div>
+      </div>
+      <input class="post-note" data-label="Facebook ad B" placeholder="Add a note (optional)" />
+    </div>
+
+    <div class="item">
+      <div class="lab"><span class="tag">Instagram ad — A</span><span class="meta">1:1 · short caption</span></div>
+      <img src="assets/ig-ad-A.png" alt="Instagram ad variant A" />
+      <div class="cap"><span class="ct">Caption</span>AI can help with the grind without taking over the relationship. Perseid Echo Creations was built so the owner approves everything that ships, and the business voice stays intact.
+
+perseidechocreations.com
+<span class="tags">#OwnerOperator #ServiceBusiness #AIGrowth #CustomerExperience #LocalBusiness</span></div>
+      <input class="post-note" data-label="Instagram ad A" placeholder="Add a note (optional)" />
+    </div>
+
+    <div class="item">
+      <div class="lab"><span class="tag">Instagram ad — B</span><span class="meta">1:1 · longer caption</span></div>
+      <img src="assets/ig-ad-B.png" alt="Instagram ad variant B" />
+      <div class="cap"><span class="ct">Caption</span>What if your growth engine still needed your final yes?
+
+The strongest design choice is the simplest one: AI can move the work forward, but nothing leaves the business without the owner's approval.
+
+You should not have to choose between doing everything yourself and letting automation speak for your business. See how Perseid Echo Creations keeps the owner in the loop.
+
+perseidechocreations.com</div>
+      <input class="post-note" data-label="Instagram ad B" placeholder="Add a note (optional)" />
+    </div>
+
+  </div></div>
+
+  <section class="feedback"><div class="wrap" style="padding:0">
+    <div class="sec-k">Over to you</div>
+    <h2 class="serif">What do you think?</h2>
+    <p>Add a note on any piece above, then give your overall verdict here. One tap sends it straight to us — no email app needed.</p>
+    <div class="verdict-row">
+      <button type="button" class="verdict" data-v="Approved — go ahead and start posting these">✓ Approve the run</button>
+      <button type="button" class="verdict" data-v="Approve with a few tweaks (see my notes)">✎ Approve with tweaks</button>
+      <button type="button" class="verdict" data-v="Let’s talk before anything goes live">Let’s talk first</button>
+    </div>
+    <textarea id="fb-comments" class="fb-comments" rows="4" placeholder="Overall notes — voice, which formats to run first, the posting order, anything you’d change (optional)"></textarea>
+    <div class="fb-actions">
+      <button type="button" id="fb-send" class="fb-send">Send my feedback →</button>
+      <button type="button" id="fb-copy" class="fb-copy">Copy it instead</button>
+    </div>
+    <div id="fb-status" class="fb-status"></div>
+    <div class="close">Once you’re happy, these post on your schedule — and you approve every single one first.</div>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div>Prepared by Perseid Echo Creations</div>
+    <div>Owner Review — First Look</div>
+  </div></footer>
+
+  <script>
+  (function(){
+    var RECIPIENT = "bpiard@gmail.com";
+    var ENDPOINT = "https://formsubmit.co/ajax/" + RECIPIENT;
+    var PREFIX = "Perseid Echo Creations — First Look";
+    var chosen = "";
+    var vbtns = document.querySelectorAll(".verdict");
+    vbtns.forEach(function(b){ b.addEventListener("click", function(){ vbtns.forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); chosen = b.getAttribute("data-v"); }); });
+    function postNotes(){ var n={}; document.querySelectorAll(".post-note").forEach(function(i){ var v=(i.value||"").trim(); if(v) n[i.getAttribute("data-label")]=v; }); return n; }
+    function subject(){ var t = chosen ? (" — " + chosen.split(" —")[0].split(" (")[0]) : ""; return PREFIX + t; }
+    function assembleText(){
+      var lines = ["Verdict: " + (chosen || "(none selected yet)")];
+      var c = (document.getElementById("fb-comments").value || "").trim();
+      if (c) lines.push("", "Overall notes:", c);
+      var n = postNotes(), keys = Object.keys(n);
+      if (keys.length){ lines.push("", "Notes on specific posts:"); keys.forEach(function(k){ lines.push("• " + k + ": " + n[k]); }); }
+      lines.push("", "— from the First Look page");
+      return lines.join("\n");
+    }
+    function setStatus(m, tone){ var s=document.getElementById("fb-status"); s.textContent=m; s.style.color = tone==="ok"?"#dff5e6":(tone==="warn"?"#ffd9c9":"#fff"); }
+    function mailtoFallback(){ window.location.href = "mailto:" + RECIPIENT + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(assembleText()); }
+    var sendBtn = document.getElementById("fb-send");
+    sendBtn.addEventListener("click", function(){
+      var payload = { _subject: subject(), _template:"table", _captcha:"false", Verdict: chosen||"(none selected)", "Overall notes": (document.getElementById("fb-comments").value||"").trim() || "(none)" };
+      var n = postNotes(); Object.keys(n).forEach(function(k){ payload["Post — "+k]=n[k]; });
+      sendBtn.disabled = true; setStatus("Sending…");
+      fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body:JSON.stringify(payload) })
+        .then(function(r){ return r.json().catch(function(){ return {}; }); })
+        .then(function(j){ if (j && (j.success==="true"||j.success===true)){ setStatus("✓ Sent — thank you! We’ll get right on it.","ok"); sendBtn.textContent="Sent ✓"; } else { throw new Error((j&&j.message)||"submit_failed"); } })
+        .catch(function(){ setStatus("Couldn’t send just now — opening your email as a backup.","warn"); sendBtn.disabled=false; mailtoFallback(); });
+    });
+    document.getElementById("fb-copy").addEventListener("click", function(){
+      var text = subject() + "\n\n" + assembleText();
+      function done(){ setStatus("Copied — paste it into an email to " + RECIPIENT + ".","ok"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ legacy(text,done); }); } else { legacy(text,done); }
+    });
+    function legacy(text, done){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.focus(); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ setStatus("Couldn’t auto-copy — email us at " + RECIPIENT + ".","warn"); } document.body.removeChild(ta); }
+  })();
+  </script>
+</body>
+</html>
